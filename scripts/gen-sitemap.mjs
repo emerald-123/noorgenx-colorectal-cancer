@@ -10,6 +10,7 @@ const routes = [
   "/#digital-twin",
   "/#structure-3d",
   "/#denovo",
+  "/#repurposing",
   "/#morphorestore",
   "/#sl-resistance",
   "/#wet-lab",
