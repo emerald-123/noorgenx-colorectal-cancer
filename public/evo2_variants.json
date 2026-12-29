@@ -1,0 +1,54 @@
+{
+  "engine": "NVIDIA BioNeMo NIM \u2014 Arc Evo 2 (7B, hosted)",
+  "generated": "2026-12-29",
+  "method": "Evo 2 7B single-locus next-token log-likelihood ratio (LLR = logP(alt) - logP(ref)); hosted 40B endpoint returned DEGRADED at run time",
+  "interpretation": "More negative LLR = alt allele more strongly disfavored by evolutionary sequence context (higher functional constraint).",
+  "genomics_provenance": "GRCh38 coordinates and ref/alt alleles resolved live from dbSNP via Ensembl REST with ref-base guard.",
+  "model_caveat": "Zero-shot causal (left-context) computational estimate; NOT a clinical ACMG pathogenicity call. Research Use Only (RUO).",
+  "variants": [
+    {
+      "disease": "Colorectal Cancer",
+      "gene": "PIK3CA",
+      "rsid": "rs121913279",
+      "label": "H1047R",
+      "note": "PIK3CA kinase-domain hotspot H1047R (~18% CRC PIK3CA-altered) \u2014 constitutive PI3K/AKT pathway activation",
+      "variant": "A>G@3:179234297",
+      "logp_ref": -0.0005,
+      "logp_alt": -8.6021,
+      "llr_alt_minus_ref": -8.6016
+    },
+    {
+      "disease": "Colorectal Cancer",
+      "gene": "KRAS",
+      "rsid": "rs121913529",
+      "label": "G12D",
+      "note": "KRAS codon 12 hotspot G12D (~14% of CRC) \u2014 constitutive GTP-bound RAS signaling, anti-EGFR resistance",
+      "variant": "C>T@12:25245350",
+      "logp_ref": -0.0008,
+      "logp_alt": -8.4383,
+      "llr_alt_minus_ref": -8.4375
+    },
+    {
+      "disease": "Colorectal Cancer",
+      "gene": "BRAF",
+      "rsid": "rs113488022",
+      "label": "V600E",
+      "note": "BRAF V600E (~10% mCRC) \u2014 constitutive MAPK activation; targeted by Encorafenib + Cetuximab (BEACON CRC)",
+      "variant": "A>T@7:140753336",
+      "logp_ref": -0.0028,
+      "logp_alt": -6.4247,
+      "llr_alt_minus_ref": -6.4219
+    },
+    {
+      "disease": "Colorectal Cancer",
+      "gene": "TP53",
+      "rsid": "rs28934578",
+      "label": "R175H",
+      "note": "TP53 DNA-binding hotspot R175H (~60% CRC TP53-altered) \u2014 dominant-negative loss of tumor suppression",
+      "variant": "C>T@17:7675088",
+      "logp_ref": -0.0091,
+      "logp_alt": -4.7869,
+      "llr_alt_minus_ref": -4.7778
+    }
+  ]
+}

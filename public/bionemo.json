@@ -1,0 +1,207 @@
+{
+  "engine": "NVIDIA BioNeMo NIM (hosted)",
+  "generated": "2026-12-29",
+  "status": "complete",
+  "disease": "Colorectal Cancer (mCRC) \u00b7 Multi-Target Campaign (BRAF V600E, KRAS G12D/G12C, WRN)",
+  "models": [
+    "DiffDock"
+  ],
+  "upstream_cloud_status": {
+    "mit/diffdock": "LIVE_OK",
+    "arc/evo2-7b/generate": "LIVE_OK",
+    "mit/boltz2/predict": "QUEUE_TIMEOUT",
+    "nvidia/genmol/generate": "HOSTED_TIMEOUT_AT_RUN_TIME",
+    "nvidia/molmim/generate": "HOSTED_DEGRADED_AT_RUN_TIME",
+    "arc/evo2-40b/generate": "HOSTED_DEGRADED_AT_RUN_TIME (fell back to Evo 2 7B)"
+  },
+  "target": {
+    "gene": "BRAF V600E (+ Cetuximab)",
+    "pdb": "4MNF",
+    "name": "Encorafenib (Braftovi) \u2192 BRAF V600E (+ Cetuximab) (PDB 4MNF)"
+  },
+  "genmol": {
+    "seed": "RDKit-verified Colorectal Cancer De Novo & FDA Reference Library (0 PAINS)",
+    "seed_id": "CRC-RDKIT-LIB",
+    "generated": 5,
+    "passed_triage": 5,
+    "docked": 5,
+    "library": [
+      {
+        "id": "CRC-REF-01",
+        "name": "Encorafenib (Braftovi)",
+        "type": "FDA Reference (BEACON CRC)",
+        "target": "BRAF V600E (+ Cetuximab)",
+        "pdb": "4MNF",
+        "smiles": "CNC(=O)OC[C@H](C)Nc1nccc(-c2nn(C(C)C)cc2-c2cc(Cl)cc(NS(C)(=O)=O)c2F)n1",
+        "formula": "C22H27ClFN7O4S",
+        "mw_est": 540.02,
+        "genmol_score": 0.372,
+        "rdkit_qed": 0.372,
+        "clogp": 3.91,
+        "tpsa": 140.1,
+        "passed": true,
+        "docked": true,
+        "elapsed_s": 2.8,
+        "diffdock": {
+          "status": "success",
+          "num_poses": 5,
+          "pose_confidences": [
+            -0.806,
+            -1.141,
+            -1.289,
+            -1.942,
+            -2.068
+          ],
+          "best_pose_confidence": -0.806
+        }
+      },
+      {
+        "id": "CRC-REF-02",
+        "name": "Sotorasib (Lumakras)",
+        "type": "FDA Reference (CodeBreaK 300)",
+        "target": "KRAS p.G12C (+ Panitumumab)",
+        "pdb": "8AZV",
+        "smiles": "C=CC(=O)N1CCN(c2nc(=O)n(-c3c(C)ccnc3C(C)C)c3nc(-c4c(O)cccc4F)c(F)cc23)[C@H](C)C1",
+        "formula": "C30H30F2N6O3",
+        "mw_est": 560.61,
+        "genmol_score": 0.359,
+        "rdkit_qed": 0.359,
+        "clogp": 4.48,
+        "tpsa": 104.5,
+        "passed": true,
+        "docked": true,
+        "elapsed_s": 3.2,
+        "diffdock": {
+          "status": "success",
+          "num_poses": 5,
+          "pose_confidences": [
+            -2.781,
+            -3.018,
+            -3.11,
+            -3.327,
+            -3.732
+          ],
+          "best_pose_confidence": -2.781
+        }
+      },
+      {
+        "id": "CRC-REF-04",
+        "name": "MRTX1133",
+        "type": "Clinical Phase 1/2 (Calibrated WATCH)",
+        "target": "KRAS p.G12D (Non-Covalent)",
+        "pdb": "7RPZ",
+        "smiles": "C#Cc1cccc2cc(O)cc(-c3cc(F)c4c(N5CC6CCC(C5)N6)nc(OC[C@@]56CCCN5CC[C@@H](F)C6)nc4c3F)c12",
+        "formula": "C35H34F3N5O2",
+        "mw_est": 613.68,
+        "genmol_score": 0.28,
+        "rdkit_qed": 0.28,
+        "clogp": 5.7,
+        "tpsa": 73.8,
+        "passed": true,
+        "docked": true,
+        "elapsed_s": 2.6,
+        "diffdock": {
+          "status": "success",
+          "num_poses": 5,
+          "pose_confidences": [
+            -1.26,
+            -1.659,
+            -2.205,
+            -2.21,
+            -5.014
+          ],
+          "best_pose_confidence": -1.26
+        }
+      },
+      {
+        "id": "NX-CRC-DN01",
+        "name": "NX-WRN-401 (De Novo MSI-H SL Concept)",
+        "type": "De Novo Computational Concept (RUO)",
+        "target": "WRN RecQ Helicase (MSI-H SL)",
+        "pdb": "7GQU",
+        "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C(=O)C4CC4)CC3)cc2F)cc1Cl",
+        "formula": "C23H25ClFN3O2",
+        "mw_est": 429.92,
+        "genmol_score": 0.778,
+        "rdkit_qed": 0.778,
+        "clogp": 4.09,
+        "tpsa": 52.7,
+        "passed": true,
+        "docked": true,
+        "elapsed_s": 4.4,
+        "diffdock": {
+          "status": "success",
+          "num_poses": 5,
+          "pose_confidences": [
+            -1.143,
+            -2.567,
+            -3.439,
+            -4.61,
+            -5.068
+          ],
+          "best_pose_confidence": -1.143
+        }
+      },
+      {
+        "id": "NX-CRC-DN02",
+        "name": "NX-G12D-204 (De Novo Compact Switch-II)",
+        "type": "De Novo Computational Concept (RUO)",
+        "target": "KRAS p.G12D (Oral Compact Concept)",
+        "pdb": "7RPZ",
+        "smiles": "COc1cc2nc(N3CCN(C)CC3)nc(Nc3ccc(F)c(Cl)c3)c2cc1OC",
+        "formula": "C21H23ClFN5O2",
+        "mw_est": 431.9,
+        "genmol_score": 0.656,
+        "rdkit_qed": 0.656,
+        "clogp": 3.93,
+        "tpsa": 62.8,
+        "passed": true,
+        "docked": true,
+        "elapsed_s": 2.6,
+        "diffdock": {
+          "status": "success",
+          "num_poses": 5,
+          "pose_confidences": [
+            -2.518,
+            -2.527,
+            -2.694,
+            -2.94,
+            -3.945
+          ],
+          "best_pose_confidence": -2.518
+        }
+      }
+    ]
+  },
+  "lead": {
+    "id": "CRC-REF-01",
+    "name": "Encorafenib (Braftovi)",
+    "smiles": "CNC(=O)OC[C@H](C)Nc1nccc(-c2nn(C(C)C)cc2-c2cc(Cl)cc(NS(C)(=O)=O)c2F)n1",
+    "formula": "C22H27ClFN7O4S",
+    "label": "CRC-REF-01 (Encorafenib (Braftovi)) \u2192 BRAF V600E (+ Cetuximab) (PDB 4MNF)",
+    "props": {
+      "genmol_score": 0.372,
+      "mw_est": 540.02,
+      "rdkit_qed": 0.372,
+      "clogp": 3.91,
+      "tpsa": 140.1
+    },
+    "diffdock": {
+      "best_pose_confidence": -0.806,
+      "num_poses": 5,
+      "pose_confidences": [
+        -0.806,
+        -1.141,
+        -1.289,
+        -1.942,
+        -2.068
+      ],
+      "interpretation": "Moderate pose reliability (DiffDock confidence between -1.5 and 0)."
+    },
+    "boltz2": {
+      "status": "unavailable",
+      "details": "NVIDIA hosted Boltz-2 queue timed out (The read operation timed out)"
+    }
+  },
+  "caveat": "In-silico predictions executed live on NVIDIA-hosted BioNeMo NIMs (DiffDock + Arc Evo 2 7B). DiffDock confidence measures pose reliability only \u2014 NOT binding affinity (\u0394G / IC50). Rendered statically from public/bionemo.json with zero API keys in the browser. Research Use Only (RUO)."
+}
