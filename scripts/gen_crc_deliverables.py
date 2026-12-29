@@ -15,11 +15,25 @@ from reportlab.pdfgen import canvas
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS_DIR = os.path.join(ROOT, "public", "documents")
+LOGO_PATH = os.path.join(ROOT, "public", "noorgenx-logo.png")
 os.makedirs(DOCS_DIR, exist_ok=True)
+
+
+def add_top_left_brand_logo(doc):
+    """Permanent NoorGenX Branding Protocol: place official NoorGenX logo at top-left of every report."""
+    if not os.path.isfile(LOGO_PATH):
+        return
+    section = doc.sections[0]
+    header = section.header
+    hp = header.paragraphs[0] if header.paragraphs else header.add_paragraph()
+    hp.paragraph_format.space_after = Pt(4)
+    run = hp.add_run()
+    run.add_picture(LOGO_PATH, width=Inches(1.45))
 
 
 def build_validation_note():
     doc = Document()
+    add_top_left_brand_logo(doc)
     title = doc.add_heading("NoorGenX™ BDE-MANGO Colorectal Cancer Validation Note", level=0)
     for r in title.runs:
         r.font.color.rgb = RGBColor(0x1B, 0x36, 0x5D)
@@ -69,6 +83,7 @@ def build_validation_note():
 
 def build_manuscript():
     doc = Document()
+    add_top_left_brand_logo(doc)
     title = doc.add_heading(
         "An Auditable Multi-Modal Computational Oncology Architecture for Colorectal Cancer: "
         "Integrating BDE-MANGO Target Triage, Two-Stage PK/PD Digital Twins, WRN Synthetic Lethality, "
