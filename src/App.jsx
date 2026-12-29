@@ -4,10 +4,14 @@ import {
   Atom,
   Beaker,
   BookOpen,
+  Cpu,
   Dna,
   FlaskConical,
+  GitBranch,
+  Layers,
   LayoutDashboard,
   Mail,
+  Network,
   RefreshCw,
   ShieldCheck,
   Sparkles,
@@ -15,6 +19,10 @@ import {
 import NoorGenX_Colorectal_Dashboard from "./components/NoorGenX_Colorectal_Dashboard.jsx";
 import NoorGenX_Colorectal_DigitalTwin from "./components/NoorGenX_Colorectal_DigitalTwin.jsx";
 import NoorGenX_Colorectal_Structure3D from "./components/NoorGenX_Colorectal_Structure3D.jsx";
+import NoorGenX_Colorectal_BioNeMo from "./components/NoorGenX_Colorectal_BioNeMo.jsx";
+import NoorGenX_Colorectal_MAMMAL from "./components/NoorGenX_Colorectal_MAMMAL.jsx";
+import NoorGenX_Colorectal_Ising from "./components/NoorGenX_Colorectal_Ising.jsx";
+import NoorGenX_Colorectal_FullPipeline from "./components/NoorGenX_Colorectal_FullPipeline.jsx";
 import NoorGenX_Colorectal_DeNovo from "./components/NoorGenX_Colorectal_DeNovo.jsx";
 import NoorGenX_Colorectal_Repurposing from "./components/NoorGenX_Colorectal_Repurposing.jsx";
 import NoorGenX_Colorectal_MorphoRestore from "./components/NoorGenX_Colorectal_MorphoRestore.jsx";
@@ -29,6 +37,10 @@ const TABS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "digital-twin", label: "Digital Twin", icon: Activity },
   { id: "structure-3d", label: "3D Structure", icon: Atom },
+  { id: "bionemo", label: "BioNeMo", icon: Cpu },
+  { id: "mammal", label: "MAMMAL", icon: Layers },
+  { id: "ising", label: "Ising", icon: Network },
+  { id: "full-pipeline", label: "Full Pipeline", icon: GitBranch },
   { id: "denovo", label: "De Novo Lab", icon: Beaker },
   { id: "repurposing", label: "Repurposing", icon: RefreshCw },
   { id: "morphorestore", label: "MorphoRestore-NX", icon: Sparkles },
@@ -112,6 +124,10 @@ export default function App() {
         {activeTab === "dashboard" && <NoorGenX_Colorectal_Dashboard onOpenPdb={handleOpenPdb} />}
         {activeTab === "digital-twin" && <NoorGenX_Colorectal_DigitalTwin />}
         {activeTab === "structure-3d" && <NoorGenX_Colorectal_Structure3D initialPdb={selectedPdb} />}
+        {activeTab === "bionemo" && <NoorGenX_Colorectal_BioNeMo onOpenPdb={handleOpenPdb} />}
+        {activeTab === "mammal" && <NoorGenX_Colorectal_MAMMAL />}
+        {activeTab === "ising" && <NoorGenX_Colorectal_Ising />}
+        {activeTab === "full-pipeline" && <NoorGenX_Colorectal_FullPipeline />}
         {activeTab === "denovo" && <NoorGenX_Colorectal_DeNovo onOpenPdb={handleOpenPdb} />}
         {activeTab === "repurposing" && <NoorGenX_Colorectal_Repurposing />}
         {activeTab === "morphorestore" && <NoorGenX_Colorectal_MorphoRestore />}
