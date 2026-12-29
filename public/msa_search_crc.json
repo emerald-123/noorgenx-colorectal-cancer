@@ -1,0 +1,28 @@
+{
+  "engine": "NVIDIA BioNeMo NIM \u2014 ColabFold / MMseqs2-GPU MSA Search (hosted)",
+  "endpoint": "health.api.nvidia.com/v1/biology/colabfold/msa-search/predict",
+  "generated": "2026-12-29",
+  "elapsed_s": 36.5,
+  "target_gene": "KRAS G12D",
+  "reference_pdb": "7RPZ",
+  "sequence_length": 168,
+  "databases": {
+    "Uniref30_2302": {
+      "homologs_returned": 50,
+      "alignment_chars": 11601
+    },
+    "colabfold_envdb_202108": {
+      "homologs_returned": 50,
+      "alignment_chars": 11852
+    },
+    "PDB70_220313": {
+      "homologs_returned": 50,
+      "alignment_chars": 10922
+    },
+    "colabfold": {
+      "homologs_returned": 207,
+      "alignment_chars": 48618
+    }
+  },
+  "caveat": "Live GPU-accelerated evolutionary homology search via NVIDIA MMseqs2-GPU / ColabFold MSA Search NIM. Research Use Only (RUO)."
+}
