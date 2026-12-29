@@ -22,14 +22,15 @@ export default function ColorectalContactTab() {
       </div>
 
       <div className="emboss-card">
-        <span className="badge badge-go">30-DAY GI ONCOLOGY BETA PILOT (#153)</span>
+        <span className="badge badge-go">100% FREE &amp; OPEN ACCESS TO ALL</span>
         <h3 style={{ margin: "8px 0 10px", fontSize: 17, color: "var(--text-hi)" }}>
-          Collaborate or Request Wet-Lab Validation Co-Authorship
+          Open Scientific Access &amp; Wet-Lab Collaboration
         </h3>
         <p style={{ fontSize: 12.5, color: "var(--text)", lineHeight: 1.6 }}>
-          We welcome academic GI oncology labs, translational researchers, and biotech teams for 30-day research beta
-          access, custom CRC target dossiers, or collaborative wet-lab validation of <code>WRN</code> synthetic lethality
-          and CMS4 <code>MorphoRestore-NX</code> organoid predictions.
+          <strong>colon.noorgenx.com is completely free with open access to all</strong> — no subscriptions, no paywalls,
+          and no paid plans. Academic GI oncology labs, students, clinicians, and researchers are welcome to use every module,
+          download all reference files, and collaborate on wet-lab validation of <code>WRN</code> synthetic lethality and
+          CMS4 <code>MorphoRestore-NX</code> organoid predictions.
         </p>
         <div className="emboss-inset" style={{ fontSize: 11.5, color: "#fbbf24" }}>
           <strong>Research Use Only (RUO):</strong> All scores, simulations, and dossiers on <code>colon.noorgenx.com</code>{" "}

@@ -74,6 +74,7 @@ export default function App() {
               </div>
             </div>
             <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+              <span className="badge badge-go">Free Open Access</span>
               <span className="badge badge-watch">Research Use Only (RUO)</span>
               <a href="https://bde.noorgenx.com" target="_blank" rel="noreferrer" className="emboss-btn">
                 BDE-MANGO Hub ↗

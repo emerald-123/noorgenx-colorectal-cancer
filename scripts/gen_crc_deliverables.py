@@ -155,7 +155,7 @@ def build_investor_deck_pdf():
         ("SLIDE 5 · ECONOMICS", "From $6M Wet-Lab Guessing to $180K Targeted Triage", "Pre-filters undruggable dead-ends (TP53 direct NO-GO) and focuses wet-lab spend on high-EIS/CI targets."),
         ("SLIDE 6 · VALIDATION", "In-Silico Concordance Across Landmark CRC Trials", "Matches KEYNOTE-177, BEACON CRC, CodeBreaK 300 & DESTINY-CRC02; holds KRAS G12D at honest WATCH."),
         ("SLIDE 7 · NEXT-GEN MOAT", "MSI-H WRN Synthetic Lethality + CMS4 MorphoRestore-NX", "Combines DepMap SL (WRN, WEE1), HER2-ADC / KRAS G12D PROTACs (#155), and 5-axis EMT re-patterning (#150)."),
-        ("SLIDE 8 · WHO PAYS", "GI Oncology Biotechs, Academic Cores & Pharma BD", "SaaS team licenses ($199–$499/mo), custom grant/dossier sprints, and co-validated wet-lab partnerships."),
+        ("SLIDE 8 · OPEN ACCESS", "100% Free & Open to All Researchers", "Zero paywalls, zero subscriptions — open access to all 9 CRC modules, dossiers, and collaborative wet-lab validation."),
         ("SLIDE 9 · GOVERNANCE", "Epistemic Honesty Built Into Every Export", "SHA-256 hashes, clickable NCT/ChEMBL links, verbatim Digital Twin caveats, and Admin-protected Documents Vaults."),
         ("SLIDE 10 · ASK & CONTACT", "Partner With NoorGenX™ on Colorectal Cancer", "30-day GI oncology beta pilot + 3D PDO / WRN validation collaborations · amjad@noorgenx.com · colon.noorgenx.com"),
     ]

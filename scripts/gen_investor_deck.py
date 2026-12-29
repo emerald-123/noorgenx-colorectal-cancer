@@ -665,20 +665,20 @@ def build():
     c.showPage()
 
     # =========================================================================
-    # SLIDE 10: COMMERCIALIZATION, GOVERNANCE & PARTNERSHIP ASK
+    # SLIDE 10: OPEN ACCESS MISSION, GOVERNANCE & COLLABORATION
     # =========================================================================
     draw_frame(
-        c, 10, "09 · COMMERCIALIZATION, GOVERNANCE & ASK (#153 · #154)",
-        "Partner With NoorGenX™ on Colorectal Cancer Intelligence",
-        "Opening 30-day GI oncology research beta pilots, custom dossier sprints, and academic wet-lab co-validations."
+        c, 10, "09 · OPEN ACCESS MISSION & SCIENTIFIC COLLABORATION",
+        "100% Free & Open Access for All Researchers Worldwide",
+        "Zero paywalls, zero subscriptions — built to accelerate colorectal cancer discovery for every lab and clinician."
     )
     offers = [
-        ("1. Lab Team SaaS", "$199–$499 / month", TEAL,
-         "Full workspace access to colon.noorgenx.com & bde.noorgenx.com, unlimited SHA-256 PDF/DOCX dossiers, and Target Decoder workbooks."),
-        ("2. Custom Dossier Sprint", "Fixed-Fee Service", CYAN,
-         "Investor-, grant-, or SBIR-ready CRC target/molecule validation packet delivered with ChEMBL v34 concordance & BioRender briefs."),
-        ("3. Academic Co-Validation", "Co-Authorship / IP", EMERALD,
-         "Zero-fee platform access for GI oncology labs running Tier 1–3 WRN or CMS4 3D organoid validation with joint Zenodo/JCIM publication."),
+        ("1. Free Platform Access", "Open to Everyone ($0)", TEAL,
+         "Unrestricted browser access to all 9 modules on colon.noorgenx.com, including the 2-stage Digital Twin, 3Dmol.js viewer, and MorphoRestore-NX."),
+        ("2. Open Scientific Deliverables", "Free Downloads (CC-BY-NC)", CYAN,
+         "Download the Target Decoder Excel workbook, ChEMBL v34 Validation Note, IMRaD Manuscript, CRO SOW, and CITATION.cff at zero cost."),
+        ("3. Wet-Lab Collaboration", "Joint Discovery & Publication", EMERALD,
+         "Partner with NoorGenX™ on WRN synthetic lethality or CMS4 3D colon organoid validation with open Zenodo DOI & peer-reviewed co-authorship."),
     ]
     for i, (ot, op, col, ob) in enumerate(offers):
         ox = 36 + i * 246
