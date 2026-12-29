@@ -9,6 +9,7 @@ const routes = [
   "/#dashboard",
   "/#digital-twin",
   "/#structure-3d",
+  "/#denovo",
   "/#morphorestore",
   "/#sl-resistance",
   "/#wet-lab",

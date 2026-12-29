@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import {
   Activity,
   Atom,
+  Beaker,
   BookOpen,
   Dna,
   FlaskConical,
@@ -13,6 +14,7 @@ import {
 import NoorGenX_Colorectal_Dashboard from "./components/NoorGenX_Colorectal_Dashboard.jsx";
 import NoorGenX_Colorectal_DigitalTwin from "./components/NoorGenX_Colorectal_DigitalTwin.jsx";
 import NoorGenX_Colorectal_Structure3D from "./components/NoorGenX_Colorectal_Structure3D.jsx";
+import NoorGenX_Colorectal_DeNovo from "./components/NoorGenX_Colorectal_DeNovo.jsx";
 import NoorGenX_Colorectal_MorphoRestore from "./components/NoorGenX_Colorectal_MorphoRestore.jsx";
 import NoorGenX_Colorectal_SLResistance from "./components/NoorGenX_Colorectal_SLResistance.jsx";
 import NoorGenX_Colorectal_WetLab from "./components/NoorGenX_Colorectal_WetLab.jsx";
@@ -25,6 +27,7 @@ const TABS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "digital-twin", label: "Digital Twin", icon: Activity },
   { id: "structure-3d", label: "3D Structure", icon: Atom },
+  { id: "denovo", label: "De Novo Lab", icon: Beaker },
   { id: "morphorestore", label: "MorphoRestore-NX", icon: Sparkles },
   { id: "sl-resistance", label: "SL & Resistance", icon: Dna },
   { id: "wet-lab", label: "Virtual Wet Lab", icon: FlaskConical },
@@ -106,6 +109,7 @@ export default function App() {
         {activeTab === "dashboard" && <NoorGenX_Colorectal_Dashboard onOpenPdb={handleOpenPdb} />}
         {activeTab === "digital-twin" && <NoorGenX_Colorectal_DigitalTwin />}
         {activeTab === "structure-3d" && <NoorGenX_Colorectal_Structure3D initialPdb={selectedPdb} />}
+        {activeTab === "denovo" && <NoorGenX_Colorectal_DeNovo onOpenPdb={handleOpenPdb} />}
         {activeTab === "morphorestore" && <NoorGenX_Colorectal_MorphoRestore />}
         {activeTab === "sl-resistance" && <NoorGenX_Colorectal_SLResistance />}
         {activeTab === "wet-lab" && <NoorGenX_Colorectal_WetLab />}
