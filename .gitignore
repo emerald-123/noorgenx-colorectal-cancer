@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+__pycache__/
+*.pyc
+# NOTE: public/documents/* binaries (.xlsx, .docx, .pdf) are intentionally tracked for GitHub Pages!
+!public/documents/*.xlsx
+!public/documents/*.docx
+!public/documents/*.pdf

@@ -1,0 +1,166 @@
+/* NoorGenX Permanent Theme: Emboss Slate (Dark Neumorphic Soft-UI, rev 35) */
+:root {
+  --bg: #181d29;
+  --surface: #1f2636;
+  --surface-hi: #262f42;
+  --surface-lo: #141923;
+  --border: rgba(148, 163, 184, 0.14);
+  --text: #cbd5e1;
+  --text-hi: #f1f5f9;
+  --muted: #8b9bb4;
+  --teal: #2dd4bf;
+  --cyan: #38bdf8;
+  --amber: #f59e0b;
+  --rose: #fb7185;
+  --emerald: #34d399;
+  --purple: #a78bfa;
+  --shadow-out: 8px 8px 18px #0f131c, -6px -6px 14px #273046;
+  --shadow-in: inset 5px 5px 12px #10141e, inset -4px -4px 10px #283148;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.emboss-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-out);
+  padding: 20px 22px;
+}
+
+.emboss-inset {
+  background: var(--surface-lo);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-in);
+  padding: 14px 16px;
+}
+
+.emboss-btn {
+  background: var(--surface);
+  color: var(--text-hi);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 4px 4px 10px #0f131c, -3px -3px 8px #273046;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.emboss-btn:hover {
+  border-color: rgba(45, 212, 191, 0.45);
+  color: var(--teal);
+}
+.emboss-btn.active {
+  background: rgba(45, 212, 191, 0.14);
+  color: var(--teal);
+  border-color: rgba(45, 212, 191, 0.5);
+  box-shadow: var(--shadow-in);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-go {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+.badge-watch {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+.badge-nogo {
+  background: rgba(251, 113, 133, 0.15);
+  color: #fb7185;
+  border: 1px solid rgba(251, 113, 133, 0.4);
+}
+.badge-cyan {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.badge-purple {
+  background: rgba(167, 139, 250, 0.14);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.data-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--teal);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  vertical-align: top;
+  line-height: 1.45;
+}
+.data-table tr:hover td {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use NoorGenX Colorectal Cancer Intelligence (colon.noorgenx.com), please cite it as below."
+title: "NoorGenX BDE-MANGO Colorectal Cancer Computational Intelligence Platform"
+type: software
+version: "1.0.0"
+date-released: "2026-12-29"
+authors:
+  - family-names: "Sohail"
+    given-names: "Amjad"
+    affiliation: "NoorGenX / Horizon Commerce LLC"
+    email: "amjad@noorgenx.com"
+url: "https://colon.noorgenx.com"
+license: "CC-BY-NC-4.0"
+keywords:
+  - colorectal cancer
+  - precision oncology
+  - digital twin
+  - synthetic lethality
+  - WRN helicase
+  - MorphoRestore-NX
