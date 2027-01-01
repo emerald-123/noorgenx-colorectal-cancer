@@ -259,16 +259,14 @@ python3 scripts/run_bionemo_crc.py all
                   LEAD SMILES ({lead.label}) ·{" "}
                   {lead.props?.rdkit_qed != null ? `RDKit QED ${lead.props.rdkit_qed} · cLogP ${lead.props.clogp} · TPSA ${lead.props.tpsa} Å²` : `MW ${lead.props?.mw_est} Da`}
                 </div>
-                <div className="mono" style={{ fontSize: 11.5, color: "#34d399", wordBreak: "break-all" }}>
-                  {lead.smiles}
+                <div className="mono" style={{ fontSize: 11.5, color: "var(--muted)", wordBreak: "break-all" }}>
+                  [CONFIDENTIAL — PATENT PENDING (NoorGenX IP)]
                 </div>
                 <div style={{ fontSize: 11.5, color: "var(--muted)", marginTop: 4 }}>
                   {lead.diffdock?.interpretation}
                 </div>
               </div>
-              <button type="button" className="emboss-btn" onClick={() => copyText("lead", lead.smiles)}>
-                {copiedKey === "lead" ? "✓ Copied SMILES" : "Copy Lead SMILES"}
-              </button>
+              <span className="badge badge-watch">🔒 IP PROTECTED</span>
             </div>
           </div>
         )}
@@ -345,8 +343,8 @@ python3 scripts/run_bionemo_crc.py all
                     <td className="mono" style={{ fontSize: 10.5, color: "var(--muted)" }}>
                       {(m.diffdock?.pose_confidences || []).join(", ")}
                     </td>
-                    <td className="mono" style={{ fontSize: 10.5, color: "#93c5fd", maxWidth: 260, wordBreak: "break-all" }}>
-                      {m.smiles}
+                    <td className="mono" style={{ fontSize: 10.5, color: "var(--muted)", maxWidth: 260, wordBreak: "break-all" }}>
+                      [CONFIDENTIAL — PATENT PENDING]
                     </td>
                   </tr>
                 ))}
@@ -390,13 +388,11 @@ python3 scripts/run_bionemo_crc.py all
                     <td className="mono" style={{ color: "var(--teal)" }}>{a.formula || "—"}</td>
                     <td>{a.mw_est}</td>
                     <td style={{ fontWeight: 700, color: "var(--emerald)" }}>{a.qed_score}</td>
-                    <td className="mono" style={{ fontSize: 10.5, color: "#93c5fd", maxWidth: 340, wordBreak: "break-all" }}>
-                      {a.smiles}
+                    <td className="mono" style={{ fontSize: 10.5, color: "var(--muted)", maxWidth: 340, wordBreak: "break-all" }}>
+                      [CONFIDENTIAL — PATENT PENDING]
                     </td>
                     <td>
-                      <button type="button" className="emboss-btn" onClick={() => copyText(a.id, a.smiles)}>
-                        {copiedKey === a.id ? "✓" : "Copy"}
-                      </button>
+                      <span className="badge badge-watch" style={{ fontSize: 9.5 }}>🔒 IP</span>
                     </td>
                   </tr>
                 ))}

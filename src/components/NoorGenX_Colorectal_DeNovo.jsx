@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { CRC_DENOVO_MOLECULES } from "../data/crcDeNovoMolecules";
 
+const MASKED_SMILES = "[CONFIDENTIAL — PATENT PENDING (NoorGenX IP)]";
+
 export default function NoorGenX_Colorectal_DeNovo({ onOpenPdb }) {
   const [filter, setFilter] = useState("ALL");
-  const [copiedId, setCopiedId] = useState(null);
 
   const visible = useMemo(() => {
     if (filter === "REF") return CRC_DENOVO_MOLECULES.filter((m) => !m.id.startsWith("NX-"));
@@ -11,39 +12,29 @@ export default function NoorGenX_Colorectal_DeNovo({ onOpenPdb }) {
     return CRC_DENOVO_MOLECULES;
   }, [filter]);
 
-  const handleCopy = async (id, smiles) => {
-    try {
-      await navigator.clipboard.writeText(smiles);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 1600);
-    } catch {
-      // ignore clipboard errors
-    }
-  };
-
   const handleExportCsv = () => {
     const hdr = ["ID", "Name", "Type", "Target", "BDE_Call", "ChEMBL_ID", "Formula", "MW", "cLogP", "TPSA", "HBD", "HBA", "QED", "Ro5_Status", "PAINS", "Canonical_SMILES"];
     const rows = CRC_DENOVO_MOLECULES.map((m) => [
       m.id, m.name, m.type, m.target, m.bdeCall, m.chemblId, m.formula,
-      m.mw, m.clogp, m.tpsa, m.hbd, m.hba, m.qed, m.ro5Status, m.pains, m.smiles,
+      m.mw, m.clogp, m.tpsa, m.hbd, m.hba, m.qed, m.ro5Status, m.pains, MASKED_SMILES,
     ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
     const csv = [hdr.join(","), ...rows].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "NoorGenX_Colorectal_DeNovo_SMILES_Library.csv";
+    a.download = "NoorGenX_Colorectal_DeNovo_Library_IP_Protected.csv";
     a.click();
     URL.revokeObjectURL(url);
   };
 
   const handleExportJson = () => {
-    const clean = CRC_DENOVO_MOLECULES.map(({ svg2d, ...rest }) => rest);
-    const blob = new Blob([JSON.stringify({ platform: "colon.noorgenx.com", verifiedBy: "RDKit", molecules: clean }, null, 2)], { type: "application/json" });
+    const clean = CRC_DENOVO_MOLECULES.map(({ svg2d, smiles, ...rest }) => ({ ...rest, smiles: MASKED_SMILES }));
+    const blob = new Blob([JSON.stringify({ platform: "colon.noorgenx.com", verifiedBy: "RDKit", ipProtection: "SMILES masked pending USPTO filing", molecules: clean }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "NoorGenX_Colorectal_DeNovo_SMILES_Library.json";
+    a.download = "NoorGenX_Colorectal_DeNovo_Library_IP_Protected.json";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -148,26 +139,21 @@ export default function NoorGenX_Colorectal_DeNovo({ onOpenPdb }) {
               </div>
             </div>
 
-            {/* Canonical SMILES Box */}
+            {/* Canonical SMILES Box (IP Masked) */}
             <div className="emboss-inset" style={{ padding: "10px 12px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
                 <span className="mono" style={{ fontSize: 10, color: "var(--teal)", fontWeight: 700 }}>
                   CANONICAL SMILES (RDKIT)
                 </span>
-                <button
-                  type="button"
-                  className="emboss-btn"
-                  style={{ padding: "3px 9px", fontSize: 10.5 }}
-                  onClick={() => handleCopy(m.id, m.smiles)}
-                >
-                  {copiedId === m.id ? "✓ Copied" : "Copy SMILES"}
-                </button>
+                <span className="badge badge-watch" style={{ fontSize: 9.5 }}>
+                  🔒 IP PROTECTED
+                </span>
               </div>
               <div
                 className="mono"
-                style={{ fontSize: 11, color: "var(--text-hi)", wordBreak: "break-all", lineHeight: 1.45 }}
+                style={{ fontSize: 11, color: "var(--muted)", wordBreak: "break-all", lineHeight: 1.45 }}
               >
-                {m.smiles}
+                {MASKED_SMILES}
               </div>
             </div>
 

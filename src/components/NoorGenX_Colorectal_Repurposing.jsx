@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { CRC_REPURPOSING_DRUGS } from "../data/crcRepurposingDrugs";
 
+const MASKED_SMILES = "[CONFIDENTIAL — PATENT PENDING (NoorGenX IP)]";
+
 export default function NoorGenX_Colorectal_Repurposing() {
   const [filter, setFilter] = useState("ALL");
-  const [copiedId, setCopiedId] = useState(null);
 
   const visible = useMemo(() => {
     if (filter === "GO") return CRC_REPURPOSING_DRUGS.filter((d) => d.bdeCall === "GO");
@@ -11,29 +12,19 @@ export default function NoorGenX_Colorectal_Repurposing() {
     return CRC_REPURPOSING_DRUGS;
   }, [filter]);
 
-  const handleCopy = async (id, smiles) => {
-    try {
-      await navigator.clipboard.writeText(smiles);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 1600);
-    } catch {
-      // ignore clipboard errors
-    }
-  };
-
   const handleExportCsv = () => {
     const hdr = ["ID", "Drug", "Original_FDA_Indication", "CRC_Target", "CMS_Subtype", "BDE_Call", "Repurposing_Score", "Evidence_Tier", "NCT", "ChEMBL_ID", "Formula", "MW", "cLogP", "QED", "Ro5", "Canonical_SMILES"];
     const rows = CRC_REPURPOSING_DRUGS.map((d) => [
       d.id, d.name, d.originalIndication, d.crcTarget, d.cmsSubtype, d.bdeCall,
       d.repurposingScore, d.evidenceTier, d.nct || "Preclinical", d.chemblId,
-      d.formula, d.mw, d.clogp, d.qed, d.ro5Status, d.smiles,
+      d.formula, d.mw, d.clogp, d.qed, d.ro5Status, MASKED_SMILES,
     ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
     const csv = [hdr.join(","), ...rows].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "NoorGenX_Colorectal_FDA_Repurposing_Library.csv";
+    a.download = "NoorGenX_Colorectal_FDA_Repurposing_Library_IP_Protected.csv";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -144,17 +135,12 @@ export default function NoorGenX_Colorectal_Repurposing() {
                 <span className="mono" style={{ fontSize: 10, color: "var(--teal)", fontWeight: 700 }}>
                   CANONICAL SMILES (RDKIT)
                 </span>
-                <button
-                  type="button"
-                  className="emboss-btn"
-                  style={{ padding: "3px 9px", fontSize: 10.5 }}
-                  onClick={() => handleCopy(d.id, d.smiles)}
-                >
-                  {copiedId === d.id ? "✓ Copied" : "Copy SMILES"}
-                </button>
+                <span className="badge badge-watch" style={{ fontSize: 9.5 }}>
+                  🔒 IP PROTECTED
+                </span>
               </div>
-              <div className="mono" style={{ fontSize: 11, color: "var(--text-hi)", wordBreak: "break-all" }}>
-                {d.smiles}
+              <div className="mono" style={{ fontSize: 11, color: "var(--muted)", wordBreak: "break-all" }}>
+                {MASKED_SMILES}
               </div>
             </div>
 
